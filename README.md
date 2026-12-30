@@ -29,6 +29,22 @@ To learn more about Next.js, take a look at the following resources:
 
 You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
 
+## Deploy
+
+This is a static Next.js export. The build output is written to `out`, and that
+directory must be the published directory on static hosts. Do not publish the
+repository root and do not add a catch-all rewrite for asset requests, because
+that makes `/_next/static/*.css` return `index.html` instead of CSS.
+
+For Surge:
+
+```bash
+npm run deploy:surge
+```
+
+For Render, use a Static Site with the repository root as the root directory.
+The included `render.yaml` uses `npm ci && npm run build` and publishes `out`.
+
 ## Deploy on Vercel
 
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
